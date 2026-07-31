@@ -29,17 +29,24 @@ pub fn append_world(s: &mut String) {
 
 #[cfg(test)]
 mod tests {
+    use std::println;
+
     use super::*;
 
     #[test]
     fn ownership_moves_string() {
         let name = String::from("Alice");
 
-        // `take_ownership` に渡すと `name` の所有権は関数内に移動します。
-        let length = take_ownership(name);
+        let length0 = calculate_length(&name);
+        println!("Length of '{}' is {}", name, length0);
 
-        assert_eq!(length, 5);
+        // `take_ownership` に渡すと `name` の所有権は関数内に移動します。
+        let length1 = take_ownership(name);
+
+        assert_eq!(length1, 5);
         // `name` はここではもう使用できません。
+
+        // println!("{}", name); // これはコンパイルエラーになります。
     }
 
     #[test]
@@ -56,9 +63,9 @@ mod tests {
     fn borrow_string_for_length() {
         let name = String::from("Bob");
 
-        let length = calculate_length(&name);
+        let length0 = calculate_length(&name);
 
-        assert_eq!(length, 3);
+        assert_eq!(length0, 3);
         assert_eq!(name, "Bob");
     }
 
@@ -66,7 +73,7 @@ mod tests {
     fn mutable_borrow_can_change_string() {
         let mut greeting = String::from("Hello");
 
-        append_world(&mut greeting);
+        let length1 = append_world(&mut greeting);
 
         assert_eq!(greeting, "Hello world");
     }
